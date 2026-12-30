@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>synaptwin_description</name>
+  <version>1.0.0</version>
+  <description>SYN-1 robot model: URDF and generated meshes.</description>
+  <maintainer email="noreply@example.com">Dhia Eddine Saied</maintainer>
+  <license>All Rights Reserved</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <export><build_type>ament_cmake</build_type></export>
+</package>

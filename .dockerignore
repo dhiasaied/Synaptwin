@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.env
+gateway/data
+web/public/robot
+ros2_ws/build
+ros2_ws/install
+ros2_ws/log
+docs

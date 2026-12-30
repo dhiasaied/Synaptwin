@@ -1,0 +1,39 @@
+# docker compose up --build                                        built-in simulator
+# docker compose -f compose.yaml -f compose.ros.yaml up --build    ROS 2 and Gazebo
+services:
+  web:
+    build: { context: ., dockerfile: docker/web.Dockerfile }
+    ports: ["${SYNAPTWIN_HTTP_PORT:-8080}:8080"]
+    depends_on: { gateway: { condition: service_healthy } }
+    networks: [public, inside]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    restart: unless-stopped
+
+  gateway:
+    build: { context: ., dockerfile: docker/gateway.Dockerfile }
+    # No "ports" on purpose: only the web container can reach the gateway.
+    networks: [inside]
+    environment:
+      SYNAPTWIN_HOST: 0.0.0.0
+      SYNAPTWIN_DATABASE: /data/synaptwin.db
+      SYNAPTWIN_ALLOWED_ORIGINS: ${SYNAPTWIN_ALLOWED_ORIGINS:-http://localhost:8080}
+      SYNAPTWIN_COOKIE_SECURE: ${SYNAPTWIN_COOKIE_SECURE:-false}
+      SYNAPTWIN_MAX_SESSIONS: ${SYNAPTWIN_MAX_SESSIONS:-20}
+      SYNAPTWIN_TRUSTED_PROXIES: "*" # safe here: nginx is the only possible client
+    volumes: ["data:/data"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:5441/api/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    restart: unless-stopped
+
+networks:
+  public:
+  inside: { internal: true }
+
+volumes:
+  data:

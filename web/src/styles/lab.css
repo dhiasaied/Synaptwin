@@ -1,0 +1,153 @@
+.lab { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--paper); font-size: 0.9375rem; line-height: 1.5; }
+.lab-head { display: flex; align-items: center; gap: 1.2rem; padding: 0.5rem 1rem; border-bottom: 1.5px solid var(--pine); }
+.lab-head .brand { margin-right: auto; }
+.time-left, .who { color: var(--moss); }
+
+.lab main {
+  min-height: 0; display: grid;
+  grid-template: 'ex view side' minmax(0, 1fr) 'ex bar side' auto 'ex sensors side' auto / 19.5rem minmax(0, 1fr) 21rem;
+}
+.viewport { grid-area: view; position: relative; min-height: 0; background: var(--ground); overflow: hidden; }
+.viewport > div:first-child { position: absolute !important; inset: 0; }
+.stage-bar { grid-area: bar; }
+.exercises { grid-area: ex; border-right: 1px solid var(--line); overflow-y: auto; }
+.sensors { grid-area: sensors; }
+.side { grid-area: side; min-height: 0; overflow-y: auto; border-left: 1px solid var(--line); }
+.arm { border-top: 1px solid var(--line); }
+
+.panel { padding: 1rem 1.1rem; min-width: 0; }
+.panel h2 { font-size: 1.15rem; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; min-height: 40px; }
+.source { font-size: 0.8125rem; color: var(--twin); font-weight: 500; }
+output, .value, dd { font-family: var(--mono); font-size: 0.8125rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.chip { min-height: 38px; padding: 0.3rem 0.85rem; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); font-weight: 450; cursor: pointer; white-space: nowrap; transition: border-color 0.2s, background-color 0.2s; }
+.chip:hover:not(:disabled) { border-color: var(--pine); }
+.chip[aria-pressed='true'] { background: var(--pine); border-color: var(--pine); color: var(--paper); }
+.chip:disabled { color: var(--moss); opacity: 0.6; cursor: not-allowed; }
+.switch { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--ground); }
+.switch button { min-height: 34px; padding: 0.2rem 0.85rem; border: 0; border-radius: 999px; background: none; cursor: pointer; }
+.switch button[aria-pressed='true'] { background: var(--pine); color: var(--paper); }
+
+.view-tools { position: absolute; top: 0.8rem; left: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.view-tools .switch { background: var(--paper); }
+.connection { position: absolute; left: 50%; bottom: 1.2rem; translate: -50% 0; padding: 0.6rem 1.1rem; background: var(--pine); color: var(--paper); border-radius: 999px; white-space: nowrap; }
+.connection.ended { bottom: auto; top: 50%; translate: -50% -50%; width: min(24rem, calc(100% - 2rem)); display: grid; gap: 0.7rem; padding: 1.5rem; border-radius: var(--radius); white-space: normal; }
+.connection.ended .button { background: var(--impulse); color: var(--pine); justify-self: start; }
+
+.stage-bar { display: flex; align-items: center; gap: 1rem; padding: 0.6rem 1.1rem; background: var(--pine); color: var(--paper); }
+.power { display: flex; gap: 0.5rem; }
+.power button { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 46px; padding: 0.4rem 1.1rem; border: 0; border-radius: 10px; font-weight: 600; cursor: pointer; transition: transform 0.15s var(--ease); }
+.power button:active:not(:disabled) { transform: scale(0.96); }
+.power button:focus-visible { outline-color: var(--paper); }
+.power button:disabled { cursor: not-allowed; }
+.power-start { background: var(--impulse); color: var(--pine); min-width: 7.2rem; }
+.power-start:disabled { background: var(--moss); color: var(--paper); }
+.power-stop { background: var(--alert); color: #fff; }
+.power-reset { background: transparent; box-shadow: inset 0 0 0 1.5px var(--moss); }
+.answer { min-width: 0; font-size: 0.875rem; color: #c3d3d1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.answer strong { font-weight: 500; color: var(--paper); }
+.answer[data-status='rejected'] strong, .answer[data-status='clamped'] strong { color: var(--impulse); }
+.answer .count { margin-left: 0.3em; font-family: var(--mono); font-size: 0.75rem; }
+
+.pad { display: grid; grid-template: '. up .' 60px 'left . right' 60px '. down .' 60px / 60px 60px 60px; gap: 6px; justify-content: center; margin: 0.2rem 0 0.6rem; }
+.pad.small { grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 48px); }
+.pad-button { display: grid; place-items: center; min-height: 56px; border: 0; border-radius: 14px; background: var(--ground); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; transition: background-color 0.12s, transform 0.12s; }
+.pad.small .pad-button { min-height: 48px; }
+.pad-button:hover:not(:disabled) { background: var(--line); }
+.pad-button[data-active='true'], .pad-button:active:not(:disabled) { background: var(--impulse); transform: scale(0.95); }
+.pad-button:disabled { opacity: 0.45; cursor: not-allowed; }
+.pad-up { grid-area: up; } .pad-left { grid-area: left; } .pad-right { grid-area: right; } .pad-down { grid-area: down; }
+
+.slider { display: grid; }
+.slider > span:first-child { display: flex; justify-content: space-between; align-items: baseline; }
+.slider-track { position: relative; display: block; }
+/* A tick under the track shows where the joint really is; the thumb is the target. */
+.slider-track::after { content: ''; position: absolute; bottom: -3px; left: calc(11px + (100% - 22px) * var(--now)); width: 0; height: 0; margin-left: -5px; border: 5px solid transparent; border-top: 0; border-bottom-color: var(--twin); pointer-events: none; }
+.joint-sliders { display: grid; gap: 0.35rem; }
+.note { min-height: 1.5em; font-size: 0.8125rem; color: var(--alert); }
+.arm-actions { display: flex; align-items: center; gap: 0.45rem; }
+.arm-actions + .arm-actions { margin-top: 0.45rem; }
+.arm-actions .chip { padding-inline: 0.75rem; }
+.arm-label { width: 4.2rem; }
+.tip .facts { margin-bottom: 0.4rem; }
+
+.facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
+.facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; padding: 0.22rem 0; border-bottom: 1px solid var(--ground); white-space: nowrap; }
+.facts dt { color: var(--moss); font-size: 0.8125rem; }
+.facts dd { margin: 0; }
+.facts [data-alert] dd { color: var(--alert); }
+.sensor-grid { display: grid; grid-template-columns: 9.5rem minmax(0, 1.9fr) minmax(8rem, 1fr); gap: 1.4rem; align-items: center; }
+.sensor-grid figure { margin: 0; }
+.sensor-grid canvas { width: 100%; height: 118px; }
+.sensor-grid figcaption { white-space: nowrap; display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--moss); }
+
+.exercise-list { margin-top: 0.8rem; }
+.exercise-list li, .steps li { position: relative; }
+.exercise-list li:not(:last-child)::before, .steps li:not(:last-child)::before { content: ''; position: absolute; left: 10px; top: 1.6rem; bottom: -0.9rem; width: 3px; background: var(--line); }
+.exercise-list li[data-done='true']::before, .steps li[data-state='done']::before { background: var(--pine); }
+.exercise-list button { position: relative; width: 100%; min-height: 58px; display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.6rem 0.4rem 0.6rem 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.exercise-list button:disabled { cursor: not-allowed; }
+.exercise-list strong { display: block; font-weight: 500; }
+.exercise-list small { color: var(--moss); font-size: 0.8125rem; }
+.exercise-list button:hover:not(:disabled) strong { text-decoration: underline; text-decoration-color: var(--impulse); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.bead { position: relative; flex: none; display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; border: 3px solid var(--line); background: var(--paper); }
+[data-done='true'] .bead, [data-state='done'] .bead { background: var(--pine); border-color: var(--pine); color: var(--impulse); }
+[data-next='true'] .bead, [data-state='now'] .bead { background: var(--impulse); border-color: var(--pine); }
+
+.lesson { margin: 0.6rem 0 1.1rem; }
+.steps { display: grid; gap: 0.9rem; }
+.steps li { display: flex; gap: 0.9rem; }
+.steps li[data-state='now'] > div > p { font-weight: 500; }
+.steps li[data-state='later'], .steps li[data-state='done'] { color: var(--moss); }
+.steps details { margin-top: 0.3rem; font-size: 0.875rem; }
+.steps summary { cursor: pointer; color: var(--twin); font-weight: 500; width: max-content; padding: 0.2rem 0; }
+.feedback { margin: 1.3rem 0 1rem; padding: 0.9rem 1rem; border-radius: var(--radius); background: var(--ground); }
+.feedback > p:first-of-type { margin: 0.6rem 0 0.2rem; min-height: 3em; font-weight: 500; }
+.feedback .fine { font-size: 0.8125rem; }
+.bar { height: 8px; border-radius: 4px; background: var(--paper); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--impulse); transform: scaleX(0); transform-origin: left; }
+.exercise-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.tabs { display: none; }
+
+/* Short laptops: keep the 3D view dominant. */
+@media (min-width: 1100px) and (max-height: 760px) {
+  .pad { grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 46px); }
+  .pad-button { min-height: 46px; }
+  .drive .keys-hint { display: none; }
+  .sensor-grid canvas { height: 92px; }
+}
+
+/* Tablet: scene on top, two columns below. */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .lab main { grid-template: 'view view' 44dvh 'bar bar' auto 'ex drive' auto 'ex arm' 1fr 'sensors sensors' auto / minmax(0, 1fr) 21rem; overflow-y: auto; align-content: start; }
+  .viewport { position: sticky; top: 0; z-index: 2; }
+  .stage-bar { position: sticky; top: 44dvh; z-index: 2; }
+  .side { display: contents; }
+  .drive { grid-area: drive; } .arm { grid-area: arm; }
+  .exercises { overflow: visible; }
+  .sensors { border-top: 1px solid var(--line); }
+}
+
+/* Phone: scene, power and one panel at a time. */
+@media (max-width: 699px) {
+  .lab { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .lab main { grid-template: 'view' 38dvh 'bar' auto 'panel' minmax(0, 1fr) / minmax(0, 1fr); }
+  .side { display: contents; }
+  .lab .panel { grid-area: panel; display: none; margin: 0; border: 0; overflow-y: auto; }
+  .lab[data-tab='exercise'] .exercises, .lab[data-tab='drive'] .drive, .lab[data-tab='arm'] .arm, .lab[data-tab='sensors'] .sensors { display: block; }
+  .stage-bar { flex-direction: column; align-items: stretch; gap: 0.35rem; padding: 0.55rem 0.8rem; }
+  .power button { flex: 1; min-width: 0; padding-inline: 0.5rem; }
+  .answer { -webkit-line-clamp: 1; font-size: 0.8125rem; }
+  .who, .keys-hint { display: none; }
+  .lab-head { padding: 0.35rem 0.8rem; gap: 0.8rem; }
+  .view-tools { top: 0.5rem; left: 0.5rem; right: 0.5rem; gap: 0.35rem; }
+  .view-tools .chip { background: var(--paper); padding-inline: 0.7rem; }
+  .view-tools .chip[aria-pressed='true'] { background: var(--pine); }
+  .switch button { padding-inline: 0.65rem; }
+  .sensor-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem 1.2rem; }
+  .sensor-grid .facts { grid-column: 1 / -1; order: 3; }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px solid var(--pine); padding-bottom: env(safe-area-inset-bottom); }
+  .tabs button { min-height: 52px; border: 0; background: none; font-size: 0.875rem; cursor: pointer; }
+  .tabs button[aria-pressed='true'] { background: var(--pine); color: var(--paper); }
+}

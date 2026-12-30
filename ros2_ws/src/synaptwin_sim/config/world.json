@@ -1,0 +1,17 @@
+{
+  "name": "synaptwin_lab",
+  "comment": "Single source of truth for the lab. Read by the built-in simulator, the web client and tools/build_assets.py (Gazebo SDF).",
+  "room": { "width": 6.0, "depth": 5.0, "wall_height": 0.36, "wall_thickness": 0.06 },
+  "spawn": { "x": -2.2, "y": -1.4, "yaw": 0.0 },
+  "obstacles": [
+    { "id": "crate_a", "shape": "box", "x": -0.6, "y": -0.1, "sx": 0.5, "sy": 0.9, "h": 0.42 },
+    { "id": "crate_b", "shape": "box", "x": 1.0, "y": -1.3, "sx": 0.4, "sy": 0.7, "h": 0.32 },
+    { "id": "column", "shape": "cylinder", "x": 0.9, "y": 0.7, "r": 0.2, "h": 0.56 }
+  ],
+  "stands": [
+    { "id": "pick_stand", "shape": "box", "x": -1.2, "y": 1.6, "sx": 0.16, "sy": 0.16, "h": 0.26 },
+    { "id": "drop_stand", "shape": "box", "x": 2.2, "y": 1.5, "sx": 0.24, "sy": 0.24, "h": 0.2 }
+  ],
+  "pads": [{ "id": "dock", "x": 2.3, "y": -1.6, "r": 0.32 }],
+  "cube": { "x": -1.2, "y": 1.6, "z": 0.285, "size": 0.05, "mass": 0.05 }
+}

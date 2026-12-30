@@ -1,0 +1,23 @@
+.signin { display: grid; grid-template-columns: minmax(18rem, 5fr) 7fr; min-height: 100svh; }
+.signin aside { background: var(--pine); overflow: hidden; }
+.nerve { width: 100%; height: 100%; display: block; }
+.nerve path { fill: none; stroke-linecap: round; }
+.nerve-line { stroke: var(--moss); stroke-width: 5; }
+.nerve-beads { stroke: var(--ground); stroke-width: 13; stroke-dasharray: 6 4; }
+.nerve-pulse { stroke: var(--impulse); stroke-width: 15; stroke-dasharray: 3 200; animation: travel 2.6s linear infinite; }
+.nerve-dendrites { stroke: var(--ground); stroke-width: 10; }
+.cell { fill: var(--impulse); stroke: var(--ground); stroke-width: 12; }
+.twin { fill: var(--pine); stroke: var(--impulse); stroke-width: 9; }
+@keyframes travel { from { stroke-dashoffset: 4; } to { stroke-dashoffset: -100; } }
+
+.signin main { display: grid; align-content: center; justify-items: start; gap: 2rem; padding: 2rem clamp(1.2rem, 8vw, 8rem); }
+.signin form { width: min(26rem, 100%); display: grid; gap: 1rem; }
+.signin h1 { font-size: clamp(2rem, 4vw, 2.9rem); margin-bottom: 0.6rem; }
+.signin label { display: grid; gap: 0.35rem; font-weight: 500; }
+.signin input { min-height: 50px; padding: 0.6rem 0.9rem; border: 1.5px solid var(--moss); border-radius: 10px; background: var(--paper); font-weight: 400; }
+.signin input:focus-visible { outline-offset: 0; border-radius: 10px; }
+.form-error { min-height: 1.6em; color: var(--alert); font-weight: 500; }
+@media (max-width: 760px) {
+  .signin { grid-template-columns: 1fr; grid-template-rows: 22svh 1fr; }
+  .signin main { align-content: start; gap: 1.5rem; }
+}
